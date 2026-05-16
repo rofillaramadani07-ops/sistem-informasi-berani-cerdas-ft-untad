@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BERANI CERDAS UNTAD</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#fff5fa;
+color:#444;
+}
+
+nav{
+background:#ff4fa3;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+nav button{
+padding:10px 15px;
+border:none;
+background:white;
+color:#ff4fa3;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.hero{
+background:#ff85c2;
+padding:40px;
+text-align:center;
+color:white;
+}
+
+.container{
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+box-shadow:0 5px 10px rgba(0,0,0,.1);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:1px solid #ffc2df;
+border-radius:8px;
+}
+
+.btn{
+margin-top:15px;
+background:#ff4fa3;
+color:white;
+padding:10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+width:100%;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+background:white;
+}
+
+th,td{
+padding:12px;
+border:1px solid #ffd6ea;
+text-align:left;
+}
+
+th{
+background:#ffe6f2;
+}
+
+.hapus{
+background:red;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.menu{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<h2>BERANI CERDAS UNTAD</h2>
+
+<div>
+<button onclick="buka('dashboard')">Dashboard</button>
+<button onclick="buka('mahasiswa')">Mahasiswa</button>
+<button onclick="buka('laporan')">Laporan</button>
+</div>
+</nav>
+
+<div class="hero">
+<h1>Sistem Informasi Kampus</h1>
+<p>Universitas Tadulako</p>
+</div>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="menu active">
+
+<div class="card">
+<h2>Total Mahasiswa :
+<span id="jmhs">1</span>
+</h2>
+
+<h2>Total Laporan :
+<span id="jlap">1</span>
+</h2>
+</div>
+
+</div>
+
+<!-- MAHASISWA -->
+
+<div id="mahasiswa" class="menu">
+
+<div class="card">
+
+<h2>Tambah Mahasiswa</h2>
+
+<input type="text" id="nama" placeholder="Nama">
+<input type="text" id="nim" placeholder="NIM">
+
+<select id="prodi">
+<option>Teknik Informatika</option>
+<option>Sistem Informasi</option>
+<option>Manajemen</option>
+</select>
+
+<button class="btn" onclick="tambahMhs()">
+Tambah
+</button>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>NIM</th>
+<th>Nama</th>
+<th>Prodi</th>
+<th>Aksi</th>
+</tr>
+</thead>
+
+<tbody id="tbmhs">
+
+<tr>
+<td>231011</td>
+<td>Rofilla</td>
+<td>Teknik Informatika</td>
+
+<td>
+<button class="hapus"
+onclick="hapus(this)">
+Hapus
+</button>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- LAPORAN -->
+
+<div id="laporan" class="menu">
+
+<div class="card">
+
+<h2>Tambah Laporan</h2>
+
+<input type="text"
+id="pelapor"
+placeholder="Nama Pelapor">
+
+<select id="kategori">
+<option>Akademik</option>
+<option>Kegiatan</option>
+<option>Sarana</option>
+</select>
+
+<button class="btn"
+onclick="tambahLaporan()">
+Tambah
+</button>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Nama</th>
+<th>Kategori</th>
+<th>Aksi</th>
+</tr>
+</thead>
+
+<tbody id="tblaporan">
+
+<tr>
+<td>LP001</td>
+<td>Melani</td>
+<td>Akademik</td>
+
+<td>
+<button class="hapus"
+onclick="hapus(this)">
+Hapus
+</button>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let no = 2;
+
+function buka(id){
+
+let menu =
+document.querySelectorAll(".menu");
+
+menu.forEach(x=>{
+x.classList.remove("active");
+});
+
+document.getElementById(id)
+.classList.add("active");
+
+}
+
+function tambahMhs(){
+
+let nama =
+document.getElementById("nama").value;
+
+let nim =
+document.getElementById("nim").value;
+
+let prodi =
+document.getElementById("prodi").value;
+
+if(nama==""||nim==""){
+alert("Isi data!");
+return;
+}
+
+document.getElementById("tbmhs")
+.innerHTML += `
+<tr>
+<td>${nim}</td>
+<td>${nama}</td>
+<td>${prodi}</td>
+<td>
+<button class="hapus"
+onclick="hapus(this)">
+Hapus
+</button>
+</td>
+</tr>
+`;
+
+document.getElementById("nama").value="";
+document.getElementById("nim").value="";
+
+update();
+
+}
+
+function tambahLaporan(){
+
+let nama =
+document.getElementById("pelapor").value;
+
+let kategori =
+document.getElementById("kategori").value;
+
+if(nama==""){
+alert("Isi nama!");
+return;
+}
+
+document.getElementById("tblaporan")
+.innerHTML += `
+<tr>
+<td>LP00${no}</td>
+<td>${nama}</td>
+<td>${kategori}</td>
+<td>
+<button class="hapus"
+onclick="hapus(this)">
+Hapus
+</button>
+</td>
+</tr>
+`;
+
+no++;
+
+document.getElementById("pelapor").value="";
+
+update();
+
+}
+
+function hapus(btn){
+
+btn.parentElement.parentElement.remove();
+
+update();
+
+}
+
+function update(){
+
+document.getElementById("jmhs")
+.innerText =
+document.querySelectorAll("#tbmhs tr").length;
+
+document.getElementById("jlap")
+.innerText =
+document.querySelectorAll("#tblaporan tr").length;
+
+}
+
+update();
+
+</script>
+
+</body>
+</html>
